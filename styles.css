@@ -60,24 +60,28 @@ a {
 
 .logo {
   position: relative;
-  font-family: var(--font-heading);
-  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 2.1vw, 1.72rem);
   font-weight: 700;
-  line-height: 1;
-  background: linear-gradient(135deg, #fff7df 0%, var(--color-champagne) 38%, var(--color-bronze) 72%, #f7e8bf 100%);
+  line-height: 1.08;
+  letter-spacing: 0.035em;
+  background: linear-gradient(110deg, #fff5d8 0%, var(--color-champagne) 44%, #c99d65 72%, #f6e4b7 100%);
   background-clip: text;
   color: transparent;
-  text-shadow: 0 2px 0 rgba(91, 63, 31, 0.42), 0 14px 28px rgba(216, 199, 163, 0.22);
+  text-shadow: 0 8px 22px rgba(216, 199, 163, 0.14);
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
 }
 
 .logo::after {
   position: absolute;
-  right: 0;
-  bottom: -8px;
-  width: 58%;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(216, 199, 163, 0.82), transparent);
+  background: linear-gradient(90deg, rgba(216, 199, 163, 0), rgba(216, 199, 163, 0.78), rgba(176, 138, 90, 0));
   content: "";
+  opacity: 0.82;
 }
 
 .nav {
@@ -344,6 +348,10 @@ h3 {
   font-size: 1.05rem;
 }
 
+.gallery-frame {
+  position: relative;
+}
+
 .masonry-gallery {
   --gallery-side-padding: 0px;
   display: grid;
@@ -358,10 +366,13 @@ h3 {
 }
 
 .gallery-controls {
+  position: absolute;
+  inset: 50% -24px auto;
+  z-index: 4;
   display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin: -18px 0 22px;
+  justify-content: space-between;
+  pointer-events: none;
+  transform: translateY(-50%);
 }
 
 .gallery-arrow {
@@ -374,19 +385,28 @@ h3 {
   place-items: center;
   border: 1px solid var(--color-line);
   border-radius: 50%;
-  background: rgba(216, 199, 163, 0.06);
+  background: rgba(18, 18, 18, 0.74);
   color: var(--color-champagne);
   cursor: pointer;
   font-family: var(--font-heading);
   font-size: 2.2rem;
   line-height: 1;
+  pointer-events: auto;
+  backdrop-filter: blur(14px);
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 220ms ease;
 }
 
 .gallery-arrow:hover {
-  transform: translateY(-2px);
   border-color: rgba(216, 199, 163, 0.52);
   background: rgba(216, 199, 163, 0.1);
+}
+
+.gallery-arrow--prev:hover {
+  transform: translateX(-2px);
+}
+
+.gallery-arrow--next:hover {
+  transform: translateX(2px);
 }
 
 .masonry-gallery img {
@@ -626,11 +646,6 @@ input::placeholder {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gallery-controls {
-    justify-content: center;
-    margin-top: -12px;
-  }
-
   .booking-layout {
     grid-template-columns: 1fr;
   }
@@ -685,6 +700,10 @@ input::placeholder {
 
   .masonry-gallery {
     grid-auto-columns: minmax(240px, 82vw);
+  }
+
+  .gallery-controls {
+    inset-inline: -4px;
   }
 
   .footer-inner {
