@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Премиальный VIP-груминг животных: услуги, абонементы, галерея работ и онлайн-запись.">
+  <title>Maison Grooming | VIP-груминг животных</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" aria-label="Основная навигация">
+    <a class="logo" href="#hero" aria-label="Maison Grooming">Maison Grooming</a>
+    <nav class="nav">
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#plans">Абонементы</a>
+      <a href="#booking">Запись</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <p class="eyebrow">Luxury Grooming Studio</p>
+        <h1>VIP-груминг для безупречного ухода</h1>
+        <p class="hero__lead">
+          Индивидуальный уход, премиальная косметика и спокойный сервис для собак и кошек в эстетике частного салона.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#booking">Записаться</a>
+          <a class="btn btn--ghost" href="#services">Выбрать услугу</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__heading">
+          <p class="eyebrow">Services</p>
+          <h2>Услуги с премиальным вниманием к деталям</h2>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-card__number">01</span>
+            <h3>Комплексный груминг</h3>
+            <p>Мытье, сушка, стрижка, уход за лапами, ушами и когтями.</p>
+            <strong>от 4 500 ₽</strong>
+          </article>
+          <article class="service-card">
+            <span class="service-card__number">02</span>
+            <h3>SPA-уход</h3>
+            <p>Маски, кондиционирование шерсти и деликатная косметика luxury-класса.</p>
+            <strong>от 6 500 ₽</strong>
+          </article>
+          <article class="service-card">
+            <span class="service-card__number">03</span>
+            <h3>Груминг кошек</h3>
+            <p>Вычесывание, гигиенический уход и работа без лишнего стресса.</p>
+            <strong>от 5 000 ₽</strong>
+          </article>
+          <article class="service-card">
+            <span class="service-card__number">04</span>
+            <h3>Экспресс-уход</h3>
+            <p>Быстрый уход перед событием: мытье, сушка и базовая гигиена.</p>
+            <strong>от 2 500 ₽</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="gallery">
+      <div class="container">
+        <div class="section__heading section__heading--center">
+          <p class="eyebrow">Gallery</p>
+          <h2>Галерея работ</h2>
+        </div>
+        <div class="gallery-controls" aria-label="Навигация по галерее">
+          <button class="gallery-arrow" type="button" data-gallery-direction="prev" aria-label="Прокрутить галерею влево">‹</button>
+          <button class="gallery-arrow" type="button" data-gallery-direction="next" aria-label="Прокрутить галерею вправо">›</button>
+        </div>
+        <div class="masonry-gallery" aria-label="Примеры работ груминга">
+          <img src="call_MlnlQfF1K2BnPJzND3M6tTzj.png" alt="Photo of luxury groomed dog" loading="lazy">
+          <img src="call_HVmiHAO0BXrVjAUvylO8Lwlc.png" alt="Photo of luxury groomed dog" loading="lazy">
+          <img src="call_zbxcHQbE6KHQNmAxNyY2rabx.png" alt="Photo of luxury groomed dog" loading="lazy">
+          <img src="call_kPKVVaVmzSYArH4Rounnwv0v.png" alt="Photo of luxury groomed dog" loading="lazy">
+          <img src="call_AeuW48rlmzKY8d5q8WWLSABV.png" alt="Photo of luxury groomed dog" loading="lazy">
+          <img src="call_OGWmkhMgpqcu3e76QPVLX8Cz.png" alt="Photo of luxury groomed dog" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plans">
+      <div class="container">
+        <div class="section__heading">
+          <p class="eyebrow">Membership</p>
+          <h2>Абонементы для регулярного ухода</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <h3>Essential</h3>
+            <p class="plan-card__price">от 7 900 ₽</p>
+            <ul>
+              <li>1 визит в месяц</li>
+              <li>Базовая консультация</li>
+              <li>Гигиенический уход</li>
+            </ul>
+            <a class="btn btn--small btn--ghost" href="#booking">Выбрать</a>
+          </article>
+          <article class="plan-card plan-card--featured">
+            <p class="plan-card__badge">Популярно</p>
+            <h3>Signature</h3>
+            <p class="plan-card__price">от 13 900 ₽</p>
+            <ul>
+              <li>2 визита в месяц</li>
+              <li>SPA-уход</li>
+              <li>Приоритетная запись</li>
+            </ul>
+            <a class="btn btn--small btn--primary" href="#booking">Выбрать</a>
+          </article>
+          <article class="plan-card">
+            <h3>Royal</h3>
+            <p class="plan-card__price">от 24 900 ₽</p>
+            <ul>
+              <li>Персональный мастер</li>
+              <li>Индивидуальный график</li>
+              <li>Премиальная косметика</li>
+            </ul>
+            <a class="btn btn--small btn--ghost" href="#booking">Выбрать</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="container booking-layout">
+        <div class="booking-copy">
+          <p class="eyebrow">Booking</p>
+          <h2>Запишитесь на уход</h2>
+          <p>
+            Оставьте контактные данные, выберите услугу и удобное время. Администратор подтвердит запись после проверки слота.
+          </p>
+        </div>
+
+        <form class="booking-form" id="bookingForm" novalidate>
+          <div class="form-row">
+            <label for="clientName">Ваше имя</label>
+            <input id="clientName" name="clientName" type="text" placeholder="Анна" required>
+          </div>
+          <div class="form-row">
+            <label for="petName">Имя питомца</label>
+            <input id="petName" name="petName" type="text" placeholder="Марсель" required>
+          </div>
+          <div class="form-row">
+            <label for="service">Услуга</label>
+            <select id="service" name="service" required>
+              <option value="">Выберите услугу</option>
+              <option value="Комплексный груминг">Комплексный груминг</option>
+              <option value="SPA-уход">SPA-уход</option>
+              <option value="Груминг кошек">Груминг кошек</option>
+              <option value="Экспресс-уход">Экспресс-уход</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="appointmentDateTime">Дата и время</label>
+            <input id="appointmentDateTime" name="appointmentDateTime" type="datetime-local" required>
+          </div>
+          <button class="btn btn--primary btn--full" type="submit">Отправить заявку</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Maison Grooming</p>
+      <a href="tel:+79990000000">+7 999 000-00-00</a>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Вернуться наверх">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
