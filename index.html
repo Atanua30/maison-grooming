@@ -15,6 +15,7 @@
     <a class="logo" href="#hero" aria-label="Maison Grooming">Maison Grooming</a>
     <nav class="nav">
       <a href="#services">Услуги</a>
+      <a href="#care-finder">Подбор</a>
       <a href="#gallery">Галерея</a>
       <a href="#plans">Абонементы</a>
       <a href="#booking">Запись</a>
@@ -69,6 +70,85 @@
             <strong>от 2 500 ₽</strong>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section care-finder" id="care-finder">
+      <div class="container care-finder__layout">
+        <div class="care-finder__intro">
+          <p class="eyebrow">Подбор ухода</p>
+          <h2>Персональная рекомендация для питомца</h2>
+          <p>
+            Ответьте на несколько вопросов, и мы подберем подходящую услугу, ориентировочную стоимость и комфортную частоту визитов.
+          </p>
+        </div>
+
+        <form class="care-quiz" id="careQuiz">
+          <fieldset class="quiz-group">
+            <legend>Питомец</legend>
+            <label class="quiz-option">
+              <input type="radio" name="petType" value="dog" checked>
+              <span>Собака</span>
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="petType" value="cat">
+              <span>Кошка</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="quiz-group">
+            <legend>Шерсть</legend>
+            <label class="quiz-option">
+              <input type="radio" name="coatType" value="short" checked>
+              <span>Короткая</span>
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="coatType" value="long">
+              <span>Длинная</span>
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="coatType" value="shedding">
+              <span>Линька</span>
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="coatType" value="mats">
+              <span>Колтуны</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="quiz-group quiz-group--wide">
+            <legend>Цель визита</legend>
+            <label class="quiz-option">
+              <input type="radio" name="visitGoal" value="hygiene" checked>
+              <span>Гигиена</span>
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="visitGoal" value="haircut">
+              <span>Стрижка</span>
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="visitGoal" value="spa">
+              <span>SPA</span>
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="visitGoal" value="event">
+              <span>Перед событием</span>
+            </label>
+          </fieldset>
+        </form>
+
+        <aside class="care-result" aria-live="polite">
+          <p class="care-result__label">Рекомендуем</p>
+          <h3 id="careResultTitle">Комплексный груминг</h3>
+          <div class="care-result__meta">
+            <span id="careResultPrice">от 4 500 ₽</span>
+            <span id="careResultFrequency">1 раз в 4-6 недель</span>
+          </div>
+          <p id="careResultDescription">
+            Подойдет для регулярного ухода, обновления формы и поддержания шерсти в безупречном состоянии.
+          </p>
+          <button class="btn btn--primary btn--full" type="button" id="applyCareRecommendation">Записаться на этот уход</button>
+        </aside>
       </div>
     </section>
 

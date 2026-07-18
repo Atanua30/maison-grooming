@@ -20,6 +20,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -283,6 +284,7 @@ h3 {
 
 .section {
   padding: clamp(78px, 10vw, 132px) 0;
+  scroll-margin-top: 96px;
 }
 
 .section--muted {
@@ -337,7 +339,9 @@ h3 {
 }
 
 .service-card p,
-.booking-copy p {
+.booking-copy p,
+.care-finder__intro p,
+.care-result p {
   color: var(--color-muted);
 }
 
@@ -346,6 +350,161 @@ h3 {
   margin-top: 24px;
   color: var(--color-champagne);
   font-size: 1.05rem;
+}
+
+.care-finder {
+  padding: clamp(58px, 7vw, 88px) 0;
+  background:
+    linear-gradient(180deg, rgba(18, 18, 18, 0.98), rgba(27, 27, 27, 0.94)),
+    radial-gradient(circle at 20% 50%, rgba(216, 199, 163, 0.08), transparent 30%);
+}
+
+.care-finder__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.72fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.care-finder__intro {
+  grid-column: 1 / -1;
+  max-width: 680px;
+}
+
+.care-finder__intro h2 {
+  max-width: 640px;
+  margin-bottom: 14px;
+  font-size: clamp(2.1rem, 3.5vw, 3.35rem);
+}
+
+.care-finder__intro p {
+  max-width: 580px;
+}
+
+.care-quiz,
+.care-result {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: var(--shadow-luxury);
+}
+
+.care-quiz {
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 2.4vw, 26px);
+}
+
+.quiz-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz-group--wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quiz-group legend {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+  color: var(--color-champagne);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.quiz-option {
+  position: relative;
+  min-width: 0;
+}
+
+.quiz-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quiz-option span {
+  display: grid;
+  min-height: 40px;
+  place-items: center;
+  border: 1px solid rgba(216, 199, 163, 0.18);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 220ms ease, transform 180ms ease;
+}
+
+.quiz-option span:hover {
+  transform: translateY(-1px);
+  border-color: rgba(216, 199, 163, 0.42);
+  color: var(--color-champagne);
+}
+
+.quiz-option input:checked + span {
+  border-color: rgba(216, 199, 163, 0.62);
+  background: rgba(216, 199, 163, 0.1);
+  color: var(--color-text);
+  box-shadow: inset 0 0 18px rgba(216, 199, 163, 0.18), 0 0 20px rgba(176, 138, 90, 0.12);
+}
+
+.quiz-option input:focus-visible + span {
+  outline: 2px solid rgba(216, 199, 163, 0.72);
+  outline-offset: 3px;
+}
+
+.care-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 2.4vw, 28px);
+}
+
+.care-result__label {
+  margin: 0 0 10px;
+  color: var(--color-bronze);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.care-result h3 {
+  margin-bottom: 16px;
+  color: var(--color-text);
+  font-size: clamp(1.45rem, 2.2vw, 2.25rem);
+}
+
+.care-result__meta {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.care-result__meta span {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid rgba(216, 199, 163, 0.2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: var(--color-champagne);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.care-result .btn {
+  min-height: 44px;
+  margin-top: 20px;
 }
 
 .gallery-frame {
@@ -650,6 +809,10 @@ input::placeholder {
     grid-template-columns: 1fr;
   }
 
+  .care-finder__layout {
+    grid-template-columns: 1fr;
+  }
+
   .masonry-gallery {
     grid-auto-columns: clamp(260px, 58vw, 380px);
   }
@@ -681,6 +844,11 @@ input::placeholder {
 
   .services-grid,
   .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-group,
+  .quiz-group--wide {
     grid-template-columns: 1fr;
   }
 
