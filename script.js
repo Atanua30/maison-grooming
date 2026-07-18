@@ -1,6 +1,16 @@
 const bookingForm = document.querySelector("#bookingForm");
 const formStatus = document.querySelector("#formStatus");
 const serviceSelect = document.querySelector("#service");
+const appointmentDateInput = document.querySelector("#appointmentDate");
+const appointmentTimeInput = document.querySelector("#appointmentTime");
+const appointmentDateTrigger = document.querySelector("#appointmentDateTrigger");
+const appointmentDateLabel = document.querySelector("#appointmentDateLabel");
+const appointmentTimeTrigger = document.querySelector("#appointmentTimeTrigger");
+const appointmentTimeLabel = document.querySelector("#appointmentTimeLabel");
+const calendarPopover = document.querySelector("#calendarPopover");
+const calendarTitle = document.querySelector("#calendarTitle");
+const calendarGrid = document.querySelector("#calendarGrid");
+const timePopover = document.querySelector("#timePopover");
 const careQuiz = document.querySelector("#careQuiz");
 const careResultTitle = document.querySelector("#careResultTitle");
 const careResultPrice = document.querySelector("#careResultPrice");
@@ -13,6 +23,153 @@ const backToTopButton = document.querySelector(".back-to-top");
 const glowButtons = document.querySelectorAll(".btn, .gallery-arrow, .back-to-top");
 let galleryScrollFrame = null;
 let activeCareRecommendation = null;
+let minimumBookingDate = "";
+let calendarViewDate = new Date();
+
+const formatDateValue = (date) => {
+  const timezoneOffset = date.getTimezoneOffset() * 60000;
+  return new Date(date.getTime() - timezoneOffset).toISOString().slice(0, 10);
+};
+
+const formatDateLabel = (date) => date.toLocaleDateString("ru-RU", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+const getPicker = (element) => element.closest(".custom-picker");
+
+const closePickers = () => {
+  document.querySelectorAll(".custom-picker.is-open").forEach((picker) => {
+    picker.classList.remove("is-open");
+    picker.querySelector(".picker-trigger")?.setAttribute("aria-expanded", "false");
+  });
+};
+
+const togglePicker = (picker) => {
+  const isOpen = picker.classList.contains("is-open");
+
+  closePickers();
+  picker.classList.toggle("is-open", !isOpen);
+  picker.querySelector(".picker-trigger")?.setAttribute("aria-expanded", String(!isOpen));
+};
+
+const setMinimumBookingDate = () => {
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+  minimumBookingDate = formatDateValue(today);
+  calendarViewDate = new Date(today.getFullYear(), today.getMonth(), 1);
+};
+
+const populateAppointmentTimes = () => {
+  const startMinutes = 10 * 60;
+  const endMinutes = 20 * 60 + 30;
+
+  for (let minutes = startMinutes; minutes <= endMinutes; minutes += 30) {
+    const hours = String(Math.floor(minutes / 60)).padStart(2, "0");
+    const mins = String(minutes % 60).padStart(2, "0");
+    const time = `${hours}:${mins}`;
+    const option = document.createElement("button");
+
+    option.type = "button";
+    option.className = "time-option";
+    option.setAttribute("role", "option");
+    option.value = time;
+    option.textContent = time;
+    option.addEventListener("click", () => {
+      appointmentTimeInput.value = time;
+      appointmentTimeLabel.textContent = time;
+      appointmentTimeTrigger.classList.remove("is-placeholder");
+
+      timePopover.querySelectorAll(".time-option").forEach((item) => {
+        item.classList.toggle("is-selected", item.value === time);
+        item.setAttribute("aria-selected", String(item.value === time));
+      });
+
+      closePickers();
+    });
+
+    timePopover.append(option);
+  }
+};
+
+setMinimumBookingDate();
+populateAppointmentTimes();
+
+const renderCalendar = () => {
+  const year = calendarViewDate.getFullYear();
+  const month = calendarViewDate.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const startOffset = (firstDay.getDay() + 6) % 7;
+  const todayValue = minimumBookingDate;
+
+  calendarTitle.textContent = firstDay.toLocaleDateString("ru-RU", {
+    month: "long",
+    year: "numeric",
+  });
+  calendarGrid.textContent = "";
+
+  for (let index = 0; index < startOffset; index += 1) {
+    const emptyCell = document.createElement("span");
+    emptyCell.className = "calendar-day is-empty";
+    calendarGrid.append(emptyCell);
+  }
+
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const date = new Date(year, month, day);
+    const dateValue = formatDateValue(date);
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "calendar-day";
+    button.textContent = String(day);
+    button.disabled = dateValue < minimumBookingDate;
+    button.classList.toggle("is-today", dateValue === todayValue);
+    button.classList.toggle("is-selected", dateValue === appointmentDateInput.value);
+    button.addEventListener("click", () => {
+      appointmentDateInput.value = dateValue;
+      appointmentDateLabel.textContent = formatDateLabel(date);
+      appointmentDateTrigger.classList.remove("is-placeholder");
+      renderCalendar();
+      closePickers();
+    });
+
+    calendarGrid.append(button);
+  }
+};
+
+document.querySelectorAll("[data-calendar-nav]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const direction = button.dataset.calendarNav === "next" ? 1 : -1;
+
+    calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + direction, 1);
+    renderCalendar();
+  });
+});
+
+appointmentDateTrigger.classList.add("is-placeholder");
+appointmentTimeTrigger.classList.add("is-placeholder");
+appointmentDateTrigger.addEventListener("click", () => {
+  renderCalendar();
+  togglePicker(getPicker(appointmentDateTrigger));
+});
+appointmentTimeTrigger.addEventListener("click", () => togglePicker(getPicker(appointmentTimeTrigger)));
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".custom-picker")) {
+    closePickers();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closePickers();
+  }
+});
+
+renderCalendar();
 
 const careRecommendations = {
   hygiene: {
@@ -203,9 +360,23 @@ bookingForm.addEventListener("submit", (event) => {
     return;
   }
 
+  if (!appointmentDateInput.value || !appointmentTimeInput.value) {
+    formStatus.textContent = "Выберите дату и время записи.";
+
+    if (!appointmentDateInput.value) {
+      renderCalendar();
+      togglePicker(getPicker(appointmentDateTrigger));
+    } else {
+      togglePicker(getPicker(appointmentTimeTrigger));
+    }
+
+    return;
+  }
+
   const formData = new FormData(bookingForm);
   const bookingRequest = Object.fromEntries(formData.entries());
 
+  bookingRequest.appointmentDateTime = `${bookingRequest.appointmentDate}T${bookingRequest.appointmentTime}`;
   bookingRequest.source = "landing";
   bookingRequest.createdAt = new Date().toISOString();
 
@@ -213,4 +384,13 @@ bookingForm.addEventListener("submit", (event) => {
 
   formStatus.textContent = "Заявка собрана и выведена в console.log.";
   bookingForm.reset();
+  appointmentDateLabel.textContent = "дд.мм.гггг";
+  appointmentTimeLabel.textContent = "Выберите время";
+  appointmentDateTrigger.classList.add("is-placeholder");
+  appointmentTimeTrigger.classList.add("is-placeholder");
+  timePopover.querySelectorAll(".time-option").forEach((item) => {
+    item.classList.remove("is-selected");
+    item.setAttribute("aria-selected", "false");
+  });
+  renderCalendar();
 });

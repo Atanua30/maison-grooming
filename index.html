@@ -247,9 +247,45 @@
               <option value="Экспресс-уход">Экспресс-уход</option>
             </select>
           </div>
-          <div class="form-row">
-            <label for="appointmentDateTime">Дата и время</label>
-            <input id="appointmentDateTime" name="appointmentDateTime" type="datetime-local" required>
+          <div class="booking-datetime">
+            <div class="form-row">
+              <label for="appointmentDate">Дата</label>
+              <input id="appointmentDate" name="appointmentDate" type="hidden">
+              <div class="custom-picker date-picker" data-picker="date">
+                <button class="picker-trigger" id="appointmentDateTrigger" type="button" aria-expanded="false" aria-haspopup="dialog">
+                  <span id="appointmentDateLabel">дд.мм.гггг</span>
+                  <span class="picker-icon" aria-hidden="true">⌄</span>
+                </button>
+                <div class="picker-popover calendar-popover" id="calendarPopover" role="dialog" aria-label="Выбор даты">
+                  <div class="calendar-head">
+                    <button class="calendar-nav" type="button" data-calendar-nav="prev" aria-label="Предыдущий месяц">‹</button>
+                    <p id="calendarTitle"></p>
+                    <button class="calendar-nav" type="button" data-calendar-nav="next" aria-label="Следующий месяц">›</button>
+                  </div>
+                  <div class="calendar-weekdays" aria-hidden="true">
+                    <span>Пн</span>
+                    <span>Вт</span>
+                    <span>Ср</span>
+                    <span>Чт</span>
+                    <span>Пт</span>
+                    <span>Сб</span>
+                    <span>Вс</span>
+                  </div>
+                  <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="appointmentTime">Время</label>
+              <input id="appointmentTime" name="appointmentTime" type="hidden">
+              <div class="custom-picker time-picker" data-picker="time">
+                <button class="picker-trigger" id="appointmentTimeTrigger" type="button" aria-expanded="false" aria-haspopup="listbox">
+                  <span id="appointmentTimeLabel">Выберите время</span>
+                  <span class="picker-icon" aria-hidden="true">⌄</span>
+                </button>
+                <div class="picker-popover time-popover" id="timePopover" role="listbox" aria-label="Выбор времени"></div>
+              </div>
+            </div>
           </div>
           <button class="btn btn--primary btn--full" type="submit">Отправить заявку</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
